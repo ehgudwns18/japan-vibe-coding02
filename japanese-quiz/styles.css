@@ -1,0 +1,585 @@
+/* 넷플릭스 스타일 다크 UI */
+:root {
+  --netflix-bg: #141414;
+  --netflix-card: #181818;
+  --netflix-card-hover: #2f2f2f;
+  --netflix-red: #e50914;
+  --netflix-red-hover: #f40612;
+  --netflix-red-glow: rgba(229, 9, 20, 0.4);
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-muted: #808080;
+  --border: #333;
+  --correct: #46d369;
+  --correct-bg: rgba(70, 211, 105, 0.15);
+  --wrong: #e50914;
+  --wrong-bg: rgba(229, 9, 20, 0.15);
+  --radius: 4px;
+  --font-jp: "Noto Sans JP", sans-serif;
+  --font-kr: "Noto Sans KR", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-kr);
+  background: var(--netflix-bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 32px 24px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header - Netflix 로고 스타일 */
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+  font-family: var(--font-jp);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 30px var(--netflix-red-glow);
+}
+
+.header h1 .brand {
+  color: var(--netflix-red);
+  font-weight: 900;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+.score-bar {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.score-value {
+  font-weight: 700;
+  color: var(--netflix-red);
+}
+
+.score-divider {
+  margin: 0 4px;
+  color: var(--text-muted);
+}
+
+/* Quiz area */
+.quiz-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Start screen - 카드 스타일 */
+.start-screen {
+  background: var(--netflix-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.start-screen:hover {
+  background: var(--netflix-card-hover);
+  border-color: #404040;
+}
+
+.start-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.mode-buttons {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.mode-btn {
+  font-family: var(--font-kr);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 12px 20px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mode-btn:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mode-btn.active {
+  background: var(--netflix-red);
+  border-color: var(--netflix-red);
+  color: #fff;
+}
+
+.mode-btn.active:hover {
+  background: var(--netflix-red-hover);
+  border-color: var(--netflix-red-hover);
+}
+
+.count-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.count-label select {
+  margin-left: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-kr);
+  font-size: 0.9rem;
+  background: var(--netflix-bg);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.count-label select:focus {
+  outline: none;
+  border-color: var(--netflix-red);
+}
+
+.start-screen .btn-primary {
+  display: block;
+  width: 100%;
+  margin-top: 28px;
+  padding: 16px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* Buttons */
+.btn {
+  font-family: var(--font-kr);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--netflix-red);
+  color: #fff;
+  padding: 14px 28px;
+  font-size: 1rem;
+}
+
+.btn-primary:hover {
+  background: var(--netflix-red-hover);
+  box-shadow: 0 0 20px var(--netflix-red-glow);
+}
+
+.btn-secondary {
+  background: var(--netflix-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 14px 28px;
+  font-size: 1rem;
+}
+
+.btn-secondary:hover {
+  background: var(--netflix-card-hover);
+  border-color: var(--text-muted);
+}
+
+/* Quiz screen */
+.quiz-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.question-card {
+  background: var(--netflix-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  margin-bottom: 24px;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+
+.question-card:hover {
+  border-color: #404040;
+}
+
+.question-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 10px;
+}
+
+.question-text {
+  font-family: var(--font-jp);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.question-reading {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-top: 10px;
+}
+
+.question-reading.hidden {
+  display: none;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.choice-btn {
+  font-family: var(--font-kr), var(--font-jp);
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 1rem;
+  text-align: left;
+  background: var(--netflix-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.choice-btn:hover:not(:disabled) {
+  background: var(--netflix-card-hover);
+  border-color: #404040;
+  transform: translateX(4px);
+}
+
+.choice-btn:disabled {
+  cursor: default;
+}
+
+.choice-btn.correct {
+  border-color: var(--correct);
+  background: var(--correct-bg);
+  color: var(--correct);
+}
+
+.choice-btn.wrong {
+  border-color: var(--wrong);
+  background: var(--wrong-bg);
+  color: #e87c7c;
+}
+
+.quiz-actions {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.quiz-actions .btn {
+  min-width: 140px;
+}
+
+.quiz-actions .btn.hidden {
+  display: none;
+}
+
+/* Result screen */
+.result-screen {
+  background: var(--netflix-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px 28px;
+  text-align: center;
+}
+
+.result-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: var(--text-primary);
+}
+
+.result-score {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--netflix-red);
+  margin-bottom: 10px;
+}
+
+.result-message {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+.result-screen .btn-primary {
+  padding: 16px 32px;
+  font-size: 1rem;
+}
+
+/* Footer */
+.footer {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer p {
+  margin-bottom: 12px;
+}
+
+.btn-contact {
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+}
+
+.btn-contact:hover {
+  color: var(--netflix-red);
+  border-color: var(--netflix-red);
+}
+
+/* 문의하기 모달 */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: var(--netflix-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px 24px;
+  position: relative;
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: color 0.2s, background 0.2s;
+}
+
+.modal-close:hover {
+  color: var(--text-primary);
+  background: var(--netflix-card-hover);
+}
+
+.modal-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+
+.modal-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-form.hidden {
+  display: none;
+}
+
+.form-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: var(--font-kr);
+  font-size: 0.95rem;
+  background: var(--netflix-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  transition: border-color 0.2s;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--netflix-red);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.contact-success {
+  font-size: 1rem;
+  color: var(--correct);
+  text-align: center;
+  padding: 20px 0;
+}
+
+.contact-success.hidden {
+  display: none;
+}
+
+.form-optional {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.contact-error {
+  font-size: 0.95rem;
+  color: #e87c7c;
+  text-align: center;
+  padding: 16px 0;
+}
+
+.contact-error.hidden {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .app {
+    padding: 20px 16px 28px;
+  }
+
+  .header h1 {
+    font-size: 1.65rem;
+  }
+
+  .start-screen,
+  .question-card {
+    padding: 28px 20px;
+  }
+
+  .question-text {
+    font-size: 1.85rem;
+  }
+
+  .mode-buttons {
+    flex-direction: column;
+  }
+
+  .mode-btn {
+    width: 100%;
+  }
+}

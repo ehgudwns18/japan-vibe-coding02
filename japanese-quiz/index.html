@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>일본어 단어 퀴즈</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1><span class="brand">日本語</span>クイズ</h1>
+      <p class="subtitle">일본어 단어 퀴즈</p>
+      <div class="score-bar" id="scoreBar">
+        <span class="score-label">점수</span>
+        <span class="score-value" id="scoreValue">0</span>
+        <span class="score-divider">/</span>
+        <span class="score-total" id="scoreTotal">0</span>
+      </div>
+    </header>
+
+    <main class="quiz-area">
+      <section class="start-screen" id="startScreen">
+        <p class="start-desc">일본어 단어의 뜻을 맞춰 보세요.</p>
+        <div class="mode-buttons">
+          <button type="button" class="mode-btn active" data-mode="ja-to-ko">일본어 → 한국어</button>
+          <button type="button" class="mode-btn" data-mode="ko-to-ja">한국어 → 일본어</button>
+        </div>
+        <label class="count-label">
+          문제 수
+          <select id="questionCount">
+            <option value="5">5문제</option>
+            <option value="10" selected>10문제</option>
+            <option value="15">15문제</option>
+            <option value="20">20문제</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn-primary" id="startBtn">퀴즈 시작</button>
+      </section>
+
+      <section class="quiz-screen hidden" id="quizScreen">
+        <div class="question-card">
+          <p class="question-label" id="questionLabel">일본어</p>
+          <p class="question-text" id="questionText">単語</p>
+          <p class="question-reading" id="questionReading"></p>
+        </div>
+        <div class="choices" id="choices"></div>
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-secondary" id="nextBtn">다음</button>
+        </div>
+      </section>
+
+      <section class="result-screen hidden" id="resultScreen">
+        <h2 class="result-title">퀴즈 완료!</h2>
+        <p class="result-score" id="resultScore">0 / 0</p>
+        <p class="result-message" id="resultMessage"></p>
+        <button type="button" class="btn btn-primary" id="restartBtn">다시 하기</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>일본어 단어 퀴즈 · JLPT N5 수준 단어</p>
+      <button type="button" class="btn btn-contact" id="contactBtn">문의하기</button>
+    </footer>
+  </div>
+
+  <!-- 문의하기 모달: 제출 시 Formspree로 등록한 이메일로 전송됨 -->
+  <div class="modal-overlay hidden" id="contactModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="contactModalTitle">
+      <button type="button" class="modal-close" id="contactModalClose" aria-label="닫기">&times;</button>
+      <h2 class="modal-title" id="contactModalTitle">문의하기</h2>
+      <p class="modal-desc">이름, 전화번호, 이메일을 입력한 뒤 제출하면 등록된 메일로 전송됩니다.</p>
+      <form class="contact-form" id="contactForm" novalidate>
+        <label class="form-label">
+          이름
+          <input type="text" name="name" class="form-input" placeholder="이름을 입력하세요" required autocomplete="name">
+        </label>
+        <label class="form-label">
+          전화번호
+          <input type="tel" name="phone" class="form-input" placeholder="010-0000-0000" required autocomplete="tel">
+        </label>
+        <label class="form-label">
+          이메일
+          <input type="email" name="email" class="form-input" placeholder="example@email.com" required autocomplete="email">
+        </label>
+        <label class="form-label">
+          문의 내용 <span class="form-optional">(선택)</span>
+          <textarea name="message" class="form-textarea" placeholder="내용을 입력하세요" rows="3"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary modal-cancel" id="contactCancelBtn">취소</button>
+          <button type="submit" class="btn btn-primary" id="contactSubmitBtn">제출하기</button>
+        </div>
+      </form>
+      <p class="contact-success hidden" id="contactSuccess">문의가 접수되었습니다. 등록된 메일로 전송되었어요. 감사합니다.</p>
+      <p class="contact-error hidden" id="contactError">전송에 실패했습니다. 나중에 다시 시도해 주세요.</p>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
